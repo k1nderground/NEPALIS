@@ -25,4 +25,8 @@ public class RoomLight : MonoBehaviour
             rawImage2.texture = textures[3];
         }
     }
+
+    public bool isLightOn(){
+        return isOn;
+    }
 }

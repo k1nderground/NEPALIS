@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using YG;
 
 public class UiSystem : MonoBehaviour{
     [SerializeField] GameObject LosePanel;
@@ -48,6 +49,15 @@ public class UiSystem : MonoBehaviour{
 
     public void restartLevel(){
         string level = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(level);
+    }
+
+    public void nextlevel(){
+        YG2.InterstitialAdvShow();
+        string level = SceneManager.GetActiveScene().name;
+        string[] la = level.Split('_');
+        int i = int.Parse(la[1])+1;
+        level = "level_"+i;
         SceneManager.LoadScene(level);
     }
 }

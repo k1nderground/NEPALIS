@@ -13,6 +13,7 @@ public class RoomLight : MonoBehaviour
         turnLight();
     }
 
+    [ContextMenu("Force save")]
     public void turnLight(){
         isOn = !isOn;
 
